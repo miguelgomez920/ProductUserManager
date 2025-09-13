@@ -18,14 +18,14 @@ import { loginUser } from '../services/authService'
 //================= Componente principal GestionUsuarios =======================
 export default function Login(){
 
-  const { login } = useContext(AuthContext);
-
-  //ESTADOS
+  
+  //Estados y constantes
   const [correo, setCorreo] = useState("")
   const [password, setPassword] = useState("")
   const [errores, setErrores] = useState({}); 
-
+  
   const navigate = useNavigate();
+  const { login } = useContext(AuthContext);
 
   
   //Validacion general (cuando haces submit)
@@ -64,7 +64,7 @@ export default function Login(){
 
   //=================== logica de negocio / handlers (reglas y decisiones en el frontend, ) =====================
 
-  //PETICION POST
+  //Controla la entrega de los datos a la peticion de login 
   const handleLogin = async (e) => {
 
       e.preventDefault();

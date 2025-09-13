@@ -1,20 +1,26 @@
-
+//============= Imports ================= 
 import {useNavigate, Link } from "react-router-dom"
-import { createUser} from "../services/authService";
 import {useForm} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
-import { registerSchema } from "../utils/validationSchema";
 import Swal from 'sweetalert2'
 
-// Íconos para el registro
+//============= Iconos ==================
 import { FaUserPlus } from "react-icons/fa";   // Registrar nuevo usuario
 import { FaIdBadge } from "react-icons/fa";    // Nombre completo
 import { FaEnvelope } from "react-icons/fa";   // Correo
 import { FaLock } from "react-icons/fa";       // Contraseña
 import { FaCheckCircle } from "react-icons/fa"; // Confirmar Contraseña
 
-//componente funcional de registro de usuario
+//============= Servicios ===============
+import { createUser} from "../services/authService";
+
+//============ Validacion ===============
+import { registerSchema } from "../utils/validationSchema";
+
+//================= Componente principal Register =======================
 export default function Register () {
+
+
 
    const navigate = useNavigate();
 
@@ -27,8 +33,9 @@ export default function Register () {
         resolver: yupResolver(registerSchema) //Valida los datos usando el esquema registerSchema que hicimos con Yup, y devuélveme los errores en el formato que React Hook Form entiende.
     });
      
+    //=================== logica de negocio / handlers (reglas y decisiones en el frontend, ) =====================
 
-    //Envía los datos del formulario al servicio de registro.
+    //Controla la entrega de los datos a la peticion del register
     const handleRegister = async (data)=> {                                                             
              try {
                 const response = await createUser(data);
@@ -57,7 +64,7 @@ export default function Register () {
 
     }
    
-
+    //=================== Render JXS ========================
     return (
       <div className='flex justify-center bg-gradient-to-r from-blue-100 to-blue-300 min-h-screen px-4 '>
         
