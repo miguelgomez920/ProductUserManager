@@ -56,7 +56,7 @@ const {
 })
 
 
-//=================== logica de negocio (reglas y decisiones en el frontend, ) =====================
+//=================== logica de negocio /handlers (reglas y decisiones en el frontend, ) =====================
 
 //useEffect para mostrar todos los usuarios una vez de haya renderizado el componente
  useEffect(()=>{

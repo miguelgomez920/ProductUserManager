@@ -84,7 +84,7 @@ export default function GestionProductos () {
         defaultValues: initialDefaults,
     })
 
-//=================== logica de negocio (reglas y decisiones en el frontend, ) =====================
+//=================== logica de negocio /handlers (reglas y decisiones en el frontend, ) =====================
 
     //Peticion para crear producto
     const handleCreate = async (producto)=>{
