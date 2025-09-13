@@ -1,0 +1,7 @@
+@import "tailwindcss"; 
+@custom-variant hover (&:hover);
+
+/*Clase utilitaria propia*/
+.table-header-cell {    /*El nombre de la clase utilitaria es table-header-cell*/
+  @apply border border-gray-300 p-1;
+}

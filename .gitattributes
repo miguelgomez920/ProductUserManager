@@ -1,0 +1,2 @@
+# Fuerza a que todos los archivos de texto usen LF (recomendado en Node.js/Linux servers)
+* text=auto eol=lf
