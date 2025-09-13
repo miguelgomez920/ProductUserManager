@@ -31,7 +31,7 @@ import { productSchema } from "../utils/validationSchema"
 
 //============ Constantes y helpers (funciones reutilizables que no están ligados directamente al estado y la lógica del componente (setEditingId, reset, setFocus),) ===============
 
-//Valores iniciales del input
+//Valores iniciales de los inputs
 const initialDefaults = {
         nombre: "",
         precio: "",
@@ -62,7 +62,7 @@ const tdClass = "border border-gray-300 py-2 px-1"
 
 
 
-//================= Componente principal =======================
+//================= Componente principal GestionProductos =======================
 export default function GestionProductos () {
 
     //Estados
