@@ -56,6 +56,23 @@ export const productSchema = Yup.object().shape({
     .typeError("La cantidad debe ser un número")
     .min(0, "La cantidad no puede ser negativa"),
 
+  descuento_pct: Yup.number()
+    .typeError("El descuento debe ser un número")
+    .min(0, "El descuento no puede ser negativo")
+    .max(90, "El descuento no puede superar el 90%")
+    .optional(),
+
+  promo_activa: Yup.boolean()
+    .typeError("El valor de promoción activa debe ser verdadero o falso"),
+
+  promo_inicio: Yup.date()
+    .nullable()
+    .typeError("La fecha de inicio de la promoción no es válida"),
+
+  promo_fin: Yup.date()
+    .nullable()
+    .typeError("La fecha de fin de la promoción no es válida"),
+
 });
 
 //validaciones de la gestion de usuarios

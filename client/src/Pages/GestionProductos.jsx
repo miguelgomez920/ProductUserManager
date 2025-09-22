@@ -38,6 +38,10 @@ const initialDefaults = {
         categoria: "",
         cantidad: "",
         descripcion: "",
+        descuento_pct: 0,
+        promo_activa: false,
+        promo_inicio: "",
+        promo_fin: "",
         };
 
 //Variable reutilizable de clase de tailwind
@@ -197,6 +201,20 @@ const updateProducto = async (data)=>{
     }
 }
 
+//formatea a YYYY-MM-DDTHH:mm para el <input type="datetime-local">
+const toLocalDatetime = (iso) => {
+  if (!iso) return "";
+  // Caso típico: "2025-09-21T14:05:33.000Z" -> "2025-09-21T14:05"
+  const d = new Date(iso);
+  const pad = (n) => String(n).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  const mm = pad(d.getMonth() + 1);
+  const dd = pad(d.getDate());
+  const hh = pad(d.getHours());
+  const mi = pad(d.getMinutes());
+  return `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+};
+
 
 //Entrar a modo edición
 const startEdit = (elemento) => {
@@ -207,6 +225,10 @@ const startEdit = (elemento) => {
       categoria: elemento.categoria ?? "",
       cantidad: elemento.cantidad ?? "",
       descripcion: elemento.descripcion ?? "",
+      descuento_pct: elemento.descuento_pct ?? 0,
+      promo_activa: Boolean(elemento.promo_activa),
+      promo_inicio: toLocalDatetime(elemento.promo_inicio),
+      promo_fin: toLocalDatetime(elemento.promo_fin),
     });
     setFocus("nombre");
 }
@@ -236,8 +258,8 @@ const startEdit = (elemento) => {
 
                 <form className="flex flex-col p-6 w-[300px]" onSubmit={handleSubmit(editingId ? updateProducto : handleCreate)} > {/*si esta en modo de edicion, entonces entra a la funcion updateProducto y a esa es a la que le va a llegar la "data" que contiene el nombre de cada input y su respectivo valor, pero si no esta en modo edicion entonces significa que se va a crear un nuevo producto y ahi es donde va a llegar la "data" */}
                 
+                    {/* --- Nombre --- */}
                     <label className="text-lg text-gray-700 font-medium" htmlFor="nombre">Nombre</label>
-
                     <input
                     className="border border-gray-300 p-1 focus:outline-none focus:border-[#155DFC] rounded-[5px]" 
                     id="nombre"
@@ -247,6 +269,7 @@ const startEdit = (elemento) => {
                     disabled={isSubmitting} />{/*que se desactive mientras carga la peticion*/}
                     {errors.nombre && <p className="text-red-500 text-[13px]">{errors.nombre.message}</p>}
 
+                    {/* --- Precio --- */}
                     <label className="text-lg text-gray-700 font-medium mt-3" htmlFor="precio">Precio</label>
                     {/* <input
                     className="border border-gray-300 p-1 focus:outline-none focus:border-[#155DFC] rounded-[5px]" 
@@ -275,6 +298,7 @@ const startEdit = (elemento) => {
 
                     {errors.precio && <p className="text-red-500 text-[13px]">{errors.precio.message}</p>}
 
+                    {/* --- Categoria --- */}
                     <label className="text-lg text-gray-700 font-medium mt-3" htmlFor="categoria">Categoria</label>
                     <input
                     className="border border-gray-300 p-1 focus:outline-none focus:border-[#155DFC] rounded-[5px]" 
@@ -285,6 +309,7 @@ const startEdit = (elemento) => {
                     disabled={isSubmitting}  />
                     {errors.categoria && <p className="text-red-500 text-[13px]">{errors.categoria.message}</p>}
 
+                    {/* --- Cantidad --- */}
                     <label className="text-lg text-gray-700 font-medium mt-3" htmlFor="cantidad">Cantidad</label>
                     <input
                     className="border border-gray-300 p-1 focus:outline-none focus:border-[#155DFC] rounded-[5px]" 
@@ -295,6 +320,7 @@ const startEdit = (elemento) => {
                     disabled={isSubmitting}  />
                     {errors.cantidad && <p className="text-red-500 text-[13px]">{errors.cantidad.message}</p>}
 
+                    {/* --- Descripcion --- */}
                     <label className="text-lg text-gray-700 font-medium mt-3" htmlFor="descripcion">Descripción</label>
                     <input
                     className="border border-gray-300 p-1 focus:outline-none focus:border-[#155DFC] rounded-[5px]" 
@@ -303,7 +329,62 @@ const startEdit = (elemento) => {
                     {...register("descripcion")}
                     placeholder="Escribe la descripción"
                     disabled={isSubmitting}  />
-                    {errors.descripcion && <p className="text-red-500 text-[13px]">{errors.descripcion.message}</p>}
+                    {errors.descripcion && <p className="text-red-500 text-[13px]">{errors.descripcion.message}</p>}                   
+
+                    {/* --- Descuento --- */}
+                    <label className="text-lg text-gray-700 font-medium mt-3">Descuento %</label>
+                    <input 
+                        className="border border-gray-300 p-1 focus:outline-none focus:border-emerald-500  rounded-[5px]"                 
+                        type="number"
+                        step="0.01"
+                        {...register("descuento_pct")}
+                    />
+                    {errors.descuento_pct && (
+                        <p className="mt-1 text-sm text-red-500">{errors.descuento_pct.message}</p>
+                    )}
+                   
+
+                    {/* --- Promo activa --- */}
+                    <div className="mt-3 flex items-center">
+                    <input
+                        id="promo_activa"
+                        type="checkbox"
+                        {...register("promo_activa")}
+                         className="h-5 w-5 text-emerald-600 rounded border-gray-300 focus:ring-emerald-500"
+                    />
+                    <label
+                        htmlFor="promo_activa"
+                        className="ml-2 block text-sm text-gray-700"
+                    >Promoción activa</label>
+                    </div>
+
+                    {/* --- Fecha inicio --- */}                   
+                    <label className="text-lg text-gray-700 font-medium mt-3">Fecha de inicio</label>
+                    <input
+                        className="border border-gray-300 p-1 focus:outline-none focus:border-emerald-500  rounded-[5px]" 
+                        type="datetime-local"
+                        {...register("promo_inicio")}
+                    />
+                    {errors.promo_inicio && (
+                        <p className="mt-1 text-sm text-red-500">{errors.promo_inicio.message}</p>
+                    )}
+                    
+
+                    {/* --- Fecha fin --- */}
+                
+                    <label className="text-lg text-gray-700 font-medium mt-3">
+                        Fecha de fin
+                    </label>
+                    <input
+                        className="border border-gray-300 p-1 focus:outline-none focus:border-emerald-500  rounded-[5px]"
+                        type="datetime-local"
+                        {...register("promo_fin")}
+                        
+                    />
+                    {errors.promo_fin && (
+                        <p className="mt-1 text-sm text-red-500">{errors.promo_fin.message}</p>
+                    )}
+                  
 
                     {editingId? ( //ponemos los parentesis para agrupar y dar claridad
                         <div className="flex justify-center gap-4 mt-5"> 
@@ -332,7 +413,7 @@ const startEdit = (elemento) => {
 
                 </div>
                 
-                <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl max-h-[86vh] w-[850px] overflow-y-auto">
+                <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl max-h-[86vh] w-[950px] overflow-y-auto">
 
                     <div className="flex justify-between">
                         <h1 className="text-2xl mb-3 font-semibold">Listado</h1>
@@ -359,11 +440,11 @@ const startEdit = (elemento) => {
                     <tr className="bg-blue-600 h-[40px] text-white">
                         <th className="table-header-cell" >ID</th> {/*Utilizando clases centralizadas y personalizadas con tailwind con el @apply en el index.css*/}
                         <th className="table-header-cell" >Nombre</th>
-                        <th className="table-header-cell">Precio</th>
+                        <th className="table-header-cell">Precio / Oferta</th>
                         <th className="table-header-cell">Categoría</th>
                         <th className="table-header-cell">Cantidad</th>
                         <th className="table-header-cell" >Descripción</th>
-                        <th className="table-header-cell hover:bg-amber-300" >Acciones</th>
+                        <th className="table-header-cell" >Acciones</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -374,10 +455,32 @@ const startEdit = (elemento) => {
                                  <tr className={`${elemento.id === editingId? "bg-green-100/60": "odd:bg-gray-100 even:bg-gray-50 hover:bg-gray-200 transition"}  text-center  `} key={elemento.id}>{/*Le ponemos key a cada <tr> para que React identifique y actualice eficientemente cada fila sin renderizar toda la lista (todo lo que esta adentro de return) y asi no afectar el rendimiento.*/}      
                                     <td className={`${tdClass} w-[30px]`} >{elemento.id}</td>
                                     <td className={`${tdClass} max-w-[150px] break-words whitespace-normal`}>{elemento.nombre}</td>
-                                    <td className={`${tdClass}`}>{new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP" }).format(elemento.precio)}</td>
+
+                                    <td className={tdClass}>
+                                        {elemento.descuento_aplica ? (
+                                            <>
+                                            <s className="text-gray-500 mr-1">
+                                                {new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP" })
+                                                .format(elemento.precio)}
+                                            </s>
+                                            <span className="font-bold text-emerald-600">
+                                                {new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP" })
+                                                .format(elemento.precio_final)}
+                                            </span>
+                                            <span className="ml-1 text-sm text-emerald-600">
+                                                (-{elemento.descuento_pct}%)
+                                            </span>
+                                            </>
+                                        ) : (
+                                            new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP" })
+                                            .format(elemento.precio)
+                                        )}
+                                    </td>
+                                    
+                                    {/* <td className={`${tdClass}`}>{new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP" }).format(elemento.precio)}</td> */}
                                     <td className={`${tdClass} max-w-[150px] break-words whitespace-normal`}>{elemento.categoria}</td>
                                     <td className={`${tdClass}`}>{elemento.cantidad}</td>
-                                    <td className={`${tdClass} max-w-[250px] break-words whitespace-normal `}>{elemento.descripcion}</td>
+                                    <td className={`${tdClass} max-w-[250px] break-words whitespace-normal `}>{elemento.descripcion}</td>                                 
                                     <td className={`${tdClass}`} >
                                             
                                         <button 

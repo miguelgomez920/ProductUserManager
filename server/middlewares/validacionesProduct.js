@@ -18,4 +18,13 @@ exports.validacionProducto = [
   body("cantidad")
     .notEmpty().withMessage("La cantidad es obligatoria")
     .isInt({ min: 0 }).withMessage("La cantidad debe ser un número entero y no puede ser negativa"),
+
+  body('descuento_pct').optional().isFloat({ min: 0, max: 90 }),
+
+  body('promo_activa').optional().isBoolean(),
+
+  body('promo_inicio').optional().isISO8601(),
+  
+  body('promo_fin').optional().isISO8601(),
 ];
+
