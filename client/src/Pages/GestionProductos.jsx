@@ -336,7 +336,7 @@ const startEdit = (elemento) => {
                     <input 
                         className="border border-gray-300 p-1 focus:outline-none focus:border-emerald-500  rounded-[5px]"                 
                         type="number"
-                        step="0.01"
+                        step="0.01" //El atributo step en un <input type="number"> sirve para indicar el incremento permitido en los valores que el usuario puede introducir o seleccionar (por ejemplo, con las flechitas ↑ ↓ del input).
                         {...register("descuento_pct")}
                     />
                     {errors.descuento_pct && (
@@ -438,7 +438,7 @@ const startEdit = (elemento) => {
                         <th className="border border-gray-300 p-1" >Acciones</th>
                     </tr> */}
                     <tr className="bg-blue-600 h-[40px] text-white">
-                        <th className="table-header-cell" >ID</th> {/*Utilizando clases centralizadas y personalizadas con tailwind con el @apply en el index.css*/}
+                        <th className="table-header-cell" >ID</th>{/*Utilizando clases centralizadas y personalizadas con tailwind con el @apply en el index.css*/}
                         <th className="table-header-cell" >Nombre</th>
                         <th className="table-header-cell">Precio / Oferta</th>
                         <th className="table-header-cell">Categoría</th>
@@ -449,7 +449,6 @@ const startEdit = (elemento) => {
                     </thead>
                     <tbody>
                        
-
                             { productosArray.map((elemento)=>{
                               return (
                                  <tr className={`${elemento.id === editingId? "bg-green-100/60": "odd:bg-gray-100 even:bg-gray-50 hover:bg-gray-200 transition"}  text-center  `} key={elemento.id}>{/*Le ponemos key a cada <tr> para que React identifique y actualice eficientemente cada fila sin renderizar toda la lista (todo lo que esta adentro de return) y asi no afectar el rendimiento.*/}      
@@ -519,5 +518,4 @@ const startEdit = (elemento) => {
     )
 
 }
-
 

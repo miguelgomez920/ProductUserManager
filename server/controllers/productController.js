@@ -25,11 +25,12 @@ module.exports = {
 
     getAllProducts : async (req, res) => {
         try {
-           const rows = await product.getAllProducts();
-           const data = rows.map(p => {
-            const activa = isPromoActiva(p);
+            const rows = await product.getAllProducts();
+            const data = rows.map(p => {
+            const activa = isPromoActiva(p); //para saber si cada producto tiene un descuento activo en el momento
+
             return {
-            ...p,
+            ...p, //Hacemos un spread operator, que es que entregamos un objeto clonado que tiene todas las propiedades del producto
             descuento_aplica: activa,
             precio_final: activa ? precioFinal(p.precio, p.descuento_pct) : Number(p.precio)
             };
