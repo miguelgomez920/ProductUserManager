@@ -1,28 +1,33 @@
+//============= Imports ================= 
 import {Link, useNavigate} from 'react-router-dom'
-import { loginUser } from '../services/authService'
 import { useState, useContext } from 'react'
 import Swal from 'sweetalert2'
+
+//============ Contexto global ==========
 import { AuthContext } from "../context/AuthContext";
 
-// Íconos para el Login
+//============= Iconos ==================
 import { FaSignInAlt } from "react-icons/fa";  // Iniciar sesión
 import { FaUser } from "react-icons/fa";       // Usuario
 import { FaKey } from "react-icons/fa";        // Contraseña
 
+//============= Servicios ===============
+import { loginUser } from '../services/authService'
 
-//componente funcional
+
+//================= Componente principal GestionUsuarios =======================
 export default function Login(){
 
-  const { login } = useContext(AuthContext);
-  //ESTADOS
+  
+  //Estados y constantes
   const [correo, setCorreo] = useState("")
   const [password, setPassword] = useState("")
   const [errores, setErrores] = useState({}); 
-
+  
   const navigate = useNavigate();
+  const { login } = useContext(AuthContext);
 
-  //FUNCIONES
-
+  
   //Validacion general (cuando haces submit)
   const validar = ()=>{
       let nuevosErrores = {};
@@ -57,7 +62,9 @@ export default function Login(){
       setErrores((prev) => ({ ...prev, [name]: errorMsg })); //...prev → Copia todos los errores anteriores que ya había guardados., [name]: errorMsg → Actualiza solo el campo que corresponde (name puede ser "correo" o "password").
   }
 
-  //PETICION POST
+  //=================== logica de negocio / handlers (reglas y decisiones en el frontend, ) =====================
+
+  //Controla la entrega de los datos a la peticion de login 
   const handleLogin = async (e) => {
 
       e.preventDefault();
@@ -97,6 +104,7 @@ export default function Login(){
   }
 
 
+  //=================== Render JXS ========================
     return(
     
       <div className='flex justify-center bg-gradient-to-r from-blue-100 to-blue-300 h-screen px-8' >

@@ -1,17 +1,41 @@
+//============ Orden comun en proyectos reales ================
+// 1. Imports (por tipo)
+// 2. Constantes y helpers
+// 3. Componente principal:
+//    3.1. useState
+//    3.2. useForm
+//    3.3. funciones de negocio
+//    3.4. useEffect
+//    3.5. return (JSX)
 
-
+//============= Imports =================
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form"
-import { getAllUsers, updateUser, deleteUser} from "../services/userService"
 import { yupResolver } from "@hookform/resolvers/yup"
-// import { registerSchema } from "../utils/validationSchema";
-import { editUserSchema } from "../utils/validationSchema";
 import Swal from 'sweetalert2'
 
-//Iconos
+//============= Iconos ==================
 import { HiUsers } from "react-icons/hi2"; // Heroicons 2
 
+//============= Servicios ===============
+import { getAllUsers,
+         updateUser, 
+         deleteUser} from "../services/userService"
 
+
+//============ Validacion ===============
+import { editUserSchema } from "../utils/validationSchema";
+
+//============ Constantes y helpers (funciones reutilizables que no están ligados directamente al estado y la lógica del componente (setEditingId, reset, setFocus),) ===============
+//Valores iniciales de los inputs
+const initialDefaults = {
+    nombre : "",
+    correo : "",
+    password : "",
+    role : "",
+}
+
+//================= Componente principal GestionUsuarios =======================
 export default function GestionUsuarios () {
 
 //Estados
@@ -20,13 +44,6 @@ const [editingId, setEditingId] = useState(null);
 
 
 //Configuracion del useForm
-const initialDefaults = {
-    nombre : "",
-    correo : "",
-    password : "",
-    role : "",
-}
-
 const {
     register,
     handleSubmit,
@@ -37,6 +54,9 @@ const {
     resolver : yupResolver(editUserSchema),
     defaultValues : initialDefaults,
 })
+
+
+//=================== logica de negocio /handlers (reglas y decisiones en el frontend, ) =====================
 
 //useEffect para mostrar todos los usuarios una vez de haya renderizado el componente
  useEffect(()=>{
@@ -49,12 +69,12 @@ const getUsuarios = async ()=>{
     try {
         const result = await getAllUsers();
         setUserArray(result.data);
-
+        
     } catch (error) {
-         Swal.fire({
-             icon: "error",
-             title: "Oops...",
-             text: "No se logro obtener los usuarios!",
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "No se logro obtener los usuarios!",
              footer: error.message               
                     });
     }
@@ -142,7 +162,7 @@ const deleteUsuario = async (elemento)=>{
 
 
 
-    //====================== RENDER ==============================
+    //====================== Render JSX ==============================
 
     return (
 

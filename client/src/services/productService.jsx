@@ -12,7 +12,7 @@ const getAuthHeaders = () => {
   };
 };
 
-export const getAllProducts = () => axios.get(`${BASE_URL}/productos/getAllproducts`, getAuthHeaders())
+export const getAllProducts = () => axios.get(`${BASE_URL}/productos/getAllProducts`, getAuthHeaders())
 export const createProduct = (producto) => axios.post(`${BASE_URL}/productos/createProduct`, producto, getAuthHeaders())
 export const deleteProduct = (id) => axios.delete(`${BASE_URL}/productos/${id}`, getAuthHeaders())
 export const updateProduct = (id, data ) => axios.put(`${BASE_URL}/productos/${id}`, data, getAuthHeaders() )

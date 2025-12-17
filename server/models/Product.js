@@ -3,9 +3,9 @@ const pool = require('../db/dbConfig')
 class Product {
 
     //METODOS   
-    async createProduct (nombre, precio, categoria, cantidad, descripcion) {
-        const sql = "INSERT INTO productos (nombre, precio, categoria, cantidad, descripcion) VALUES (?, ?, ?, ?, ?)";
-        const [result] = await pool.query(sql, [nombre, precio, categoria, cantidad, descripcion]);
+    async createProduct (nombre, precio, categoria, cantidad, descripcion, descuento_pct = 0 , promo_activa = 0, promo_inicio = null, promo_fin = null) {
+        const sql = "INSERT INTO productos (nombre, precio, categoria, cantidad, descripcion, descuento_pct, promo_activa, promo_inicio, promo_fin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        const [result] = await pool.query(sql, [nombre, precio, categoria, cantidad, descripcion, descuento_pct, promo_activa, promo_inicio, promo_fin]);
         return result;
     }
 
@@ -21,9 +21,9 @@ class Product {
         return result;
     }
 
-    async updateProduct (id, nombre, precio, categoria, cantidad, descripcion) {
-        const sql = "UPDATE productos SET nombre = ? , precio = ? , categoria = ? , cantidad = ? , descripcion = ? WHERE id = ?"
-        const [result] = await pool.query(sql, [nombre, precio, categoria, cantidad, descripcion, id])
+    async updateProduct (id, nombre, precio, categoria, cantidad, descripcion, descuento_pct = 0, promo_activa = 0, promo_inicio = null, promo_fin = null) {
+        const sql = "UPDATE productos SET nombre = ? , precio = ? , categoria = ? , cantidad = ? , descripcion = ? , descuento_pct=?, promo_activa=?, promo_inicio=?, promo_fin=? WHERE id = ?"
+        const [result] = await pool.query(sql, [nombre, precio, categoria, cantidad, descripcion, descuento_pct, promo_activa, promo_inicio, promo_fin, id])
         return result;
     }
 }

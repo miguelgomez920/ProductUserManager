@@ -1,17 +1,20 @@
-
+//============= Imports =================
 import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 
-//Icons
+//============ Contexto global ==========
+import { AuthContext } from "../context/AuthContext";
+
+//============= Iconos ==================
 import { FiLogOut } from "react-icons/fi";   // Feather Icons
 import { HiUsers } from "react-icons/hi2"; // Heroicons 2
 import { FaBoxOpen } from "react-icons/fa";   // FontAwesome
 import { MdDashboard } from "react-icons/md";
 
-//images
+//============= Images ==================
 import WomanImage from "../assets/pngwing.com.png";
 
+//============= componentes reutilizables =====
 //componente funcional para los botones
 function ActionLink({ to, icon, children, className, ariaLabel }) {
     const Icon = icon;
@@ -27,12 +30,15 @@ function ActionLink({ to, icon, children, className, ariaLabel }) {
   );
 }
 
+//================= Componente principal Dashboard =======================
 export default function Dashboard(){
 
+    //Estados y constantes
     const { usuario, logout} = useContext(AuthContext);
     const isAdmin = usuario?.role === "admin";
     const isEmpleado = usuario?.role === "empleado";
 
+    //=================== Render JXS ========================
     return (
 
         <div className="bg-gradient-to-r from-blue-100 to-blue-300 h-screen">
