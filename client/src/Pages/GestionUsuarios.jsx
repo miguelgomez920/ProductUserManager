@@ -173,7 +173,7 @@ const deleteUsuario = async (elemento)=>{
             </header>
 
             <main className="flex justify-center gap-5">
-                <div className="bg-[#ffff] mt-6 rounded-2xl w-[350px] p-5 self-start">
+                <div className="bg-[#ffff] bg-amber-300 mt-6 rounded-2xl w-[350px] p-5 self-start">
 
                     <h1 className="text-2xl font-semibold">Editar usuario</h1>
                     <form className="flex flex-col" onSubmit={handleSubmit(updateUsuario)}  >
@@ -228,7 +228,7 @@ const deleteUsuario = async (elemento)=>{
 
                 </div>
 
-                <div className="bg-[#ffff] mt-6 p-5 rounded-2xl max-h-[80vh] max-w-[1100px] overflow-y-auto">
+                <div className="bg-[#ffff] bg-amber-600 mt-6 p-5 rounded-2xl max-h-[80vh] max-w-[1100px] overflow-y-auto">
 
 
                 <div className="flex justify-between">
