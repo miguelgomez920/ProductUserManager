@@ -107,7 +107,7 @@ export default function Login(){
   //=================== Render JXS ========================
     return(
     
-      <div className='flex justify-center bg-gradient-to-r from-blue-100 to-blue-300 h-screen px-8' >
+      <div className='flex justify-center items-center bg-gradient-to-r from-blue-100 to-blue-300 h-screen px-8' >
         <div className='bg-[#ffff] w-[440px] h-[370px] rounded-2xl mt-8 '>
                 <h1 className='flex justify-center items-center gap-3 font-bold text-2xl mt-6'><FaSignInAlt size={30}/>Iniciar Sesión</h1>
 

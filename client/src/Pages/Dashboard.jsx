@@ -41,14 +41,14 @@ export default function Dashboard(){
     //=================== Render JXS ========================
     return (
 
-        <div className="bg-gradient-to-r from-blue-100 to-blue-300 h-screen">
-            <header className="bg-white/85 px-2 flex justify-between items-center shadow w-full h-[80px]">
-                <h1 className="md:text-sm lg:text-2xl text-gray-800 font-bold flex items-center gap-3 "><MdDashboard color="black" size={55}/>Panel de Administración</h1>
-                <button className="bg-red-500 flex justify-center items-center gap-2 text-sm md:text-[16px]  px-2 h-10 w-[150px] font-bold 
+        <div className="bg-gradient-to-r from-blue-100 to-blue-300 min-h-screen">
+            <header className="bg-white/85 px-2 flex justify-between items-center gap-3 shadow w-full h-[80px]">
+                <h1 className="text-sm lg:text-2xl text-gray-800 font-bold flex items-center gap-3 "><MdDashboard color="black" size={55}/>Panel de Administración</h1>
+                <button className="bg-red-500  flex justify-center items-center gap-1 text-sm md:text-[16px]  px-4 h-10  font-bold 
                                     rounded-2xl text-gray-800 hover:bg-red-600" onClick={logout}> <FiLogOut size={22}/> Cerrar sesión</button>
             </header>
 
-            <main className=" flex justify-center px-4 mt-[100px]  ">
+            <main className="h-screen flex justify-center items-center px-4  ">
                 <div className="relative bg-white/85 shadow-2xl flex flex-col md:ml-20 lg:ml-25 p-5 justify-center items-center h-[320px] w-[360px] rounded-2xl">
                      <div className="relative flex flex-col items-center mb-6">
                         <div className={`absolute bottom-[120px] ${isEmpleado? "bottom-[150px]": ""} w-20 h-20 rounded-full bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl font-bold shadow-md`}>

@@ -66,7 +66,7 @@ export default function Register () {
    
     //=================== Render JXS ========================
     return (
-      <div className='flex justify-center bg-gradient-to-r from-blue-100 to-blue-300 min-h-screen px-4 '>
+      <div className='flex justify-center items-center bg-gradient-to-r from-blue-100 to-blue-300 min-h-screen px-4 '>
         
         <div className='bg-white w-[440px] mb-14 rounded-2xl mt-4 '>
             <h1 className='flex justify-center items-center gap-3 font-bold text-2xl mt-5'><FaUserPlus size={30}/>Registrarse</h1>
