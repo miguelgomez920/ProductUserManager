@@ -4,7 +4,6 @@ import Login from '../Pages/Login'
 import Dashboard from '../Pages/Dashboard'
 import RutaPrivada from './RutaPrivada'
 import GestionProductos from '../Pages/GestionProductos'
-import GestionProductos2 from '../Pages/GestionProductos2'
 import GestionUsuarios from '../Pages/GestionUsuarios'
 
 export default function AppRoutes() {

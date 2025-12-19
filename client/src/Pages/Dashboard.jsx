@@ -41,7 +41,7 @@ export default function Dashboard(){
     //=================== Render JXS ========================
     return (
 
-        <div className="bg-gradient-to-r from-blue-100 to-blue-300 min-h-screen">
+        <div className="bg-gradient-to-r from-blue-100 to-blue-300 min-h-screen ">
             <header className="bg-white/85 px-2 flex justify-between items-center gap-3 shadow w-full h-[80px]">
                 <h1 className="text-sm lg:text-2xl text-gray-800 font-bold flex items-center gap-3 "><MdDashboard color="black" size={55}/>Panel de Administración</h1>
                 <button className="bg-red-500  flex justify-center items-center gap-1 text-sm md:text-[16px]  px-4 h-10  font-bold 
