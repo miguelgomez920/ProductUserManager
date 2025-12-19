@@ -247,7 +247,7 @@ export default function GestionProductos() {
       </header>
 
       <main className="">
-        <section className="  flex flex-col items-center lg:items-stretch  lg:flex-row gap-5">
+        <section className="flex flex-col items-center lg:items-stretch  lg:flex-row gap-5 py-[14px]">
           <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl w-[350px] md:w-[290px] ">
             <h1 className="text-2xl font-semibold">
               {editingId ? "Editar producto" : "Nuevo producto"}
@@ -465,7 +465,7 @@ export default function GestionProductos() {
             </form>
           </div>
 
-          <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl max-h-[86vh] w-[380px] sm:w-[610px] md:w-[700px] xl:w-[950px] overflow-x-auto overflow-y-auto">
+          <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl max-h-[86vh] w-[380px] sm:w-[610px] md:w-[730px] lg:w-[700px] xl:w-[950px] overflow-x-auto md:overflow-x-visible overflow-y-auto">
             <div className="flex justify-between">
               <h1 className="text-2xl mb-3 font-semibold">Listado</h1>
               <p className="font-medium text-black/60">
