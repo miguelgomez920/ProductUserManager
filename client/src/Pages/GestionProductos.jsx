@@ -246,15 +246,15 @@ export default function GestionProductos() {
         </h1>
       </header>
 
-      <main className="bg-amber-300">
-        <section className="bg-amber-600 flex flex-col items-center  sm:flex-row gap-5">
-          <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl w-[350px] ">
+      <main className="">
+        <section className="  flex flex-col items-center lg:items-stretch  lg:flex-row gap-5">
+          <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl w-[350px] md:w-[290px] ">
             <h1 className="text-2xl font-semibold">
               {editingId ? "Editar producto" : "Nuevo producto"}
             </h1>
 
             <form
-              className="flex flex-col p-6 w-[300px]"
+              className="md:text-sm lg:text-[16px] flex flex-col p-2 w-full"
               onSubmit={handleSubmit(editingId ? updateProducto : handleCreate)}
             >
               {" "}
@@ -465,7 +465,7 @@ export default function GestionProductos() {
             </form>
           </div>
 
-          <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl max-h-[86vh] w-[950px] overflow-y-auto">
+          <div className=" bg-[#ffff] mt-6 p-5 rounded-2xl max-h-[86vh] w-[380px] sm:w-[610px] md:w-[700px] xl:w-[950px] overflow-x-auto overflow-y-auto">
             <div className="flex justify-between">
               <h1 className="text-2xl mb-3 font-semibold">Listado</h1>
               <p className="font-medium text-black/60">
@@ -481,7 +481,7 @@ export default function GestionProductos() {
                 No hay productos registrados.
               </p>
             ) : (
-              <table className="text-sm sm:text-[16px] border-collapse border-2 border-gray-300 ">
+              <table className="text-sm md:text-[16px] border-collapse border-2 border-gray-300 ">
                 <thead>
                   {/* <tr className="bg-blue-600 h-[40px] text-white">
                         <th className="border border-gray-300 p-1" >ID</th>
