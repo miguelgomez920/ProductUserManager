@@ -37,6 +37,11 @@ module.exports = {
     //=================== Login de usuario =====================
     loginUser : async (req, res)=>{
 
+        console.log("JWT_SECRET:", process.env.JWT_SECRET);
+        console.log("BODY:", req.body);
+
+        console.log("➡️ Entró a loginUser", req.body);
+
         const errores = validationResult(req);
         if(!errores.isEmpty()){
             return res.status(400).json({errores: errores.array()})
@@ -62,6 +67,7 @@ module.exports = {
                 token, 
                 usuario: { id: usuario.id, role: usuario.role, nombre: usuario.nombre, correo: usuario.correo } }); 
         } catch (error) {
+            
             console.error("Error en loginUser:", error);
             return res.status(500).json({ message: "Error al loguear usuario" });
         }
